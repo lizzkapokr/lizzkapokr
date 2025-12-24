@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Биография</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+
+        .centered-list-container {
+            display: flex;
+            justify-content: center;
+        }
+
+        .centered-list {
+            list-style-position: inside; 
+            padding: 0;                  
+            margin: 0;
+            width: 100%;
+            max-width: 800px;            
+            font-size: 20px;             
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body class="biography-page">
+
+<div class="page-selector">
+    <a href="index.html">Главная</a>
+    <a href="biography.html">Биография</a>
+    <a href="repertoire.html">Репертуар</a>
+</div>
+
+<header>
+    <div class="header-content">
+        <div class="logo-container">
+            <img src="LOGO.jpeg" alt="Дэвид Ойстрах" class="site-logo">
+        </div>
+    <nav class="main-nav">
+        <a href="index.html">Главная</a>
+        <a href="biography.html">Биография</a>
+        <a href="repertoire.html">Репертуар</a>
+    </nav>
+    </div>
+</header>
+
+<main class="main-content">
+    <h1 class="section-title">Биография</h1>
+    <div class="text-block">
+        Давид Фёдорович Ойстрах (1908–1974) — величайший советский скрипач, альтист, дирижёр и педагог, оказавший огромное влияние на мировое музыкальное искусство XX века.
+    </div>
+    
+    <section class="bio-grid">
+
+    <article class="bio-item">
+        <h2>Ранние годы</h2>
+        <p>
+            Давид Ойстрах родился в Одессе в 1908 году. С пяти лет начал обучение игре на скрипке и альте.
+        </p>
+    </article>
+
+    <article class="bio-item">
+        <h2>Детские успехи</h2>
+        <p>
+            Уже в детстве проявлял необычайные музыкальные способности, выступал на школьных концертах и конкурсах.
+        </p>
+    </article>
+
+    <article class="bio-item">
+        <h2>Юность</h2>
+        <p>
+            В юности стал солистом Большого симфонического оркестра, удивляя слушателей глубиной интерпретации.
+        </p>
+    </article>
+
+    <article class="bio-item">
+        <h2>Признание</h2>
+        <p>
+            За годы карьеры получил международную славу, стал педагогом и вдохновил поколение известных скрипачей.
+        </p>
+    </article>
+
+    <article class="bio-item">
+        <h2>Царь Давид</h2>
+        <p>
+            Так его называли не только в СССР, но и во всем мире. Это прозвище отражало не только его высочайший статус, но и невероятное человеческое обаяние, доброту и мудрость, которыми он покорял всех — от коллег до поклонников.
+        </p>
+    </article>
+
+    <article class="bio-item">
+        <h2>Шахматист-любитель высочайшего уровня</h2>
+        <p>
+            Он был страстным шахматистом, играл с самими Михаилом Ботвинником и Давидом Бронштейном. Говорят, его игра была на уровне мастера спорта. Часто музыкальные гастроли для него совпадали с возможностью сыграть с сильными противниками в другой стране.
+        </p>
+    </article>
+
+    <article class="bio-item">
+        <h2>Детские успехи</h2>
+        <p>
+            Уже в детстве проявлял необычайные музыкальные способности, выступал на школьных концертах и конкурсах.
+        </p>
+    </article>
+
+    <article class="bio-item">
+        <h2>Невероятная скромность</h2>
+        <p>
+            Несмотря на всемирную славу, он был удивительно скромен. Известен случай, когда после концерта в Москве он два часа раздавал автографы, а потом еще помог пожилой служащей убрать зал, передвигая стулья.
+        </p>
+    </article>
+</section>
+<div class="video-container">
+        <h2 class="video-title">Анимация игры на скрипке</h2>
+        <video controls width="800">
+            <source src="video.mkv" type="video/mp4">
+            Ваш браузер не поддерживает видео тег.
+        </video>
+        <p class="video-description">3D анимация создана в Blender. Смычок движется по струнам скрипки.</p>
+</div>
+<div class="audio-container">
+    <h2 class="audio-title">Музыка Дэвида Ойстраха</h2>
+    
+    <div class="audio-player">
+        <div class="track-info">
+            <div class="track-title">Концерт для скрипки с оркестром</div>
+            <div class="track-composer">Пётр Чайковский</div>
+        </div>
+        
+        <div class="controls">
+            <button id="playBtn" class="control-btn">▶ Воспроизвести</button>
+            <button id="pauseBtn" class="control-btn" style="display:none;">⏸ Пауза</button>
+            <button id="stopBtn" class="control-btn">⏹ Стоп</button>
+        </div>
+        
+        <div class="volume-control">
+            <span>Громкость:</span>
+            <input type="range" id="volumeSlider" min="0" max="100" value="70">
+        </div>
+        
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        
+        <div class="time">
+            <span id="currentTime">0:00</span> / <span id="totalTime">0:00</span>
+        </div>
+    </div>
+    
+    <audio id="audio">
+        <source src="audio.mp3" type="audio/mpeg">
+    </audio>
+
+    <p class="audio-note">Запись выступления Дэвида Ойстраха</p>
+</div>
+
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script src="script.js"></script>
+<footer>
+    +7 (999) 999 99 99 | Елизавета Покровская | lizka223411@gmail.com <br>
+    &copy; Все права защищены
+</footer>
+</body>
+</html>
